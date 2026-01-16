@@ -1,0 +1,9 @@
+/* document ovierview width */
+.editor-list-view-sidebar {
+    width: 200px;
+}
+
+/* notices pop-up */
+#editor > div > div.components-snackbar-list.components-editor-notices__snackbar > div > div > div {
+    display: none;
+}

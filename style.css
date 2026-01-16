@@ -1,0 +1,1091 @@
+/**
+ * Theme Name:     Thermo Shape
+ * Author:         Ira
+ * Template:       astra
+ * Text Domain:	   thermoshape
+ * Description:    Thermo Shape by Ari is a child theme for Astra Theme
+ **/
+
+
+ /*_________________________________________________________________
+
+             TABLE OF CONTENT
+____________________________________________________________________  
+
+- CSS Reset
+
+- BASE / CLASSES
+    - VARIABLES 
+    - TYPOGRAPHY
+
+-MENU
+    - STICKY HEADER
+    - LOGO - SITE TITLE & TAGLINE
+    - MENU SOCIAL ICONS
+    - MENU ITEMS
+    - SUBMENU
+
+- NASLOVNICA
+
+- PROIZVODI
+    - KABINA ZA TRCANJE
+
+- BLOG
+    - BLOG ARCHIVE
+    - BLOG SINGLE POST
+
+- KONTAKT
+    - CONTACT FORM
+
+- 404 PAGE
+
+- FOOTER
+
+*/
+
+
+
+ /*_________________________________________________________________
+
+             CSS Reset
+____________________________________________________________________  */
+
+ /* Use a more-intuitive box-sizing model */
+*, *::before, *::after {
+    box-sizing: border-box;
+  }
+  /*  Remove default margin */
+  * {
+    margin: 0;
+  }
+  /*  Enable keyword animations */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      interpolate-size: allow-keywords;
+    }
+  }
+  body { 
+    line-height: 1.5; /*  Add accessible line-height */
+    -webkit-font-smoothing: antialiased; /*  Improve text rendering */
+  }
+  /* Improve media defaults */
+  img, picture, video, canvas, svg {
+    display: block;
+    max-width: 100%;
+  }
+  /*  Inherit fonts for form controls */
+  input, button, textarea, select {
+    font: inherit;
+  }
+  /* Avoid text overflows */
+  p, h1, h2, h3, h4, h5, h6 {
+    overflow-wrap: break-word;
+  }
+  /* Improve line wrapping */
+  p {
+    text-wrap: pretty;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+  }
+  /* Create a root stacking context */
+  #root, #__next {
+    isolation: isolate;
+  }
+  a, a:focus, a:focus-visible, a:active  {
+    text-decoration: none;
+    outline: none;
+  }
+
+
+
+
+  /*_________________________________________________________________
+
+             Thermo Shape - BASE / CLASSES
+____________________________________________________________________  */
+
+
+/*      VARIABLES 
+________________________________________*/
+:root {
+    --red: #9f3120;
+    --light-red: #BF7866;
+    --dark-grey: #1E1E1E;
+    --light-beige: #faf8f1;
+    --dark-beige: #EEE3CD;
+    --copper: #bc7d38;
+}
+
+
+
+* {
+  transition: all .2s linear;
+}
+
+.center-element {
+    display: grid;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+.font-weight-400 {
+  font-weight: 400;
+}
+
+/* part of a title displayed in smaller size */
+span.text-2rem {
+  font-size: 2rem;
+}
+
+/* add copper colour border to paragraph (all text-align properties), margin adjusted through WP dashboard */
+.p-left-border {
+    display: inline-block;
+      margin: auto;
+      padding: 10px;
+      width: auto!important;
+      border-left: 2px solid var(--copper);
+}
+
+
+@media only screen and (max-width: 767px) {
+  .mobile-center-text {
+    text-align: center;
+  }
+  .mobile-center-element {
+    display: grid;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+
+
+
+/*      TYPOGRAPHY
+________________________________________*/
+
+/* Yellowtail google font imported on the top */
+
+@font-face {
+    font-family: GeorgiaPro;
+    src: url(https://thermoshape.hr/wp-content/themes/thermo-shape/fonts/GeorgiaPro-Light.woff);
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: GeorgiaPro;
+    src: url(https://thermoshape.hr/wp-content/themes/thermo-shape/fonts/GeorgiaPro-Regular.woff);
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: GeorgiaPro;
+    src: url(https://thermoshape.hr/wp-content/themes/thermo-shape/fonts/GeorgiaPro-Semibold.woff);
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: GeorgiaPro;
+    src: url(https://thermoshape.hr/wp-content/themes/thermo-shape/fonts/GeorgiaPro-Bold.woff);
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: GeorgiaPro;
+    src: url(https://thermoshape.hr/wp-content/themes/thermo-shape/fonts/GeorgiaPro-LightItalic.woff);
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: GeorgiaPro;
+    src: url(https://thermoshape.hr/wp-content/themes/thermo-shape/fonts/GeorgiaPro-RegularItalic.woff);
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Yellowtail;
+    src: url(https://thermoshape.hr/wp-content/themes/thermo-shape/fonts/Yellowtail-Regular.woff);
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+body {
+    font-family: 'GeorgiaPro', sans-serif;
+    font-weight: 300;
+}
+
+
+/* icon in front of list items */
+ul {
+  list-style-image: url(../../../wp-content/uploads/2025/06/list-ikona.webp);
+
+  li {
+    padding: 5px 10px;
+  }
+}
+
+
+
+
+  /*_________________________________________________________________
+
+             MENU
+____________________________________________________________________  */
+
+ /*      STICKY HEADER
+________________________________________*/
+.site-header {
+	top: 0;
+	position: sticky;
+	width: 100%!important;
+}
+
+ /*      LOGO - SITE TITLE & TAGLINE
+________________________________________*/
+
+
+/* remove default padding */
+#ast-desktop-header div.site-primary-header-wrap {
+    padding-left: 0;
+}
+.ast-site-identity {
+    padding: 8px 0;
+}
+
+/* title & tagline bg */
+div.site-header-primary-section-left.site-header-section {
+    background: var(--light-beige);
+    clip-path: polygon(0 0, 95% 0, 100% 100%, 0 100%);
+    padding: 0px 50px;
+}
+
+/* title & tagline bg - mobile */
+#ast-mobile-header div.site-header-primary-section-left.site-header-section {
+    margin-left: -20px;
+}
+/* tagline - by Ari */
+.site-header .site-description {
+    font-size: 1.8rem;
+    float: right;
+    font-family: "Yellowtail", cursive;
+    margin-right: -40px;
+    margin-top: -10px;
+}
+
+.ast-primary-header-bar .ast-container {
+    max-width: none;
+}
+
+
+/* media for burger menu breakpoint set in functions.php */
+@media (min-width: 768px) and (max-width: 1350px) {
+    
+    #ast-mobile-header .ast-builder-grid-row {
+        grid-template-columns: 49% 51%;
+        margin-right: 20px;
+    }
+}
+
+@media (max-width: 450px) {
+    
+    /* title & tagline bg - mobile */
+    div.site-header-primary-section-left.site-header-section {
+        padding: 0 15px;
+        
+        .site-title {
+            font-size: 1.5rem;
+        }
+        .site-description {
+            margin-right: 0;
+        }
+    }
+}
+
+
+
+ /*      MENU SOCIAL ICONS
+________________________________________*/
+.header-social-inner-wrap {
+    border-left: 1px solid var(--light-beige);
+    padding-left: 30px;
+}
+#ast-desktop-header {
+    span > svg:hover {
+        transform: scale(1.3);
+    }
+}
+
+ /*      MENU ITEMS
+________________________________________*/
+.menu-item {
+
+    /* underline for current menu item set to match hovered menu item set through WP dashboard */
+    &.current-menu-item .menu-link:before {
+      width: calc(100% - 1.2em);
+      background-color: currentColor;
+      transform: scale(1, 1) translate(50%, 0);
+    }
+
+  /* remove default shevron on menu items with submenu */
+  span.dropdown-menu-toggle.ast-header-navigation-arrow {
+    display: none;
+  }
+ }
+
+
+ /*      SUBMENU
+________________________________________*/
+  .menu-item .sub-menu {
+    width: 200px;
+    margin-left: -40px;
+    padding-top: 6px;
+    background-color: var(--dark-grey);
+    border-radius: 0 0 10px 10px;
+
+    li {
+      text-align: center;
+
+      .menu-link:hover {
+        color: var(--copper);
+        text-shadow: 0.3px 0.3px var(--copper);
+      }
+    }
+
+    .sub-menu {
+      margin-left: 0;
+      padding-top: 0px;
+      border-left: 3px solid var(--light-beige);
+    }
+}
+
+    /* current menu item - set the same style as on hover throught wp */
+.ast-builder-menu-1 .menu-item.current-menu-item > .menu-link:before {
+    content: "";
+    height: 1px;
+    width: calc(100% - 1.2em);
+    background-color: var(--light-beige);
+    transform: scale(1, 1) translate(50%, 0);
+}
+
+/* remove padding */
+ul.main-header-menu li {
+    padding: 1px 0;
+}
+
+
+ /*      MENU FOR SCREEN SIZES BETWEEN MOBILE AND 1380px
+________________________________________*/
+
+@media (min-width: 921px) and (max-width: 1380px) {
+    
+    /* stack logo and menu in one column */
+    #ast-desktop-header .ast-builder-grid-row {
+        grid-template-columns: auto;
+    }
+
+    /* logo background and height */
+    #ast-desktop-header div.site-header-primary-section-left {
+        clip-path: polygon(0 0, 55% 0, 50% 100%, 0 100%);
+        height: 80px;
+        padding-left: 20px;
+    }
+
+    /* social icons - positioned above menu items */
+    #ast-desktop-header div.site-header-primary-section-right.site-header-section.ast-flex.ast-grid-right-section > div:nth-child(2) {
+        position: absolute;
+        top: 25px;
+        right: 50px;
+        
+        
+        .header-social-inner-wrap {
+            border: none;
+        }
+        
+        svg {
+            width: 25px;
+            height: 25px;
+        }
+    }
+
+    /* menu items list */
+    #ast-desktop-header .site-header-primary-section-right.site-header-section.ast-flex.ast-grid-right-section  {
+        height: 60px;
+        margin: 0 auto;
+    }    
+}
+
+
+ /*      SUBMENU - FROM MOBILE TO 1325px 
+________________________________________*/
+
+/* logo moved to far left to create more space for menu */
+@media (min-width: 1325px) and (max-width: 1340px) {
+    #ast-desktop-header div.site-header-primary-section-left {
+        padding-left: 20px;
+    }
+}
+
+
+ /*      SUBMENU - MOBILE (max 921px)
+________________________________________*/
+
+@media (max-width: 921px) {
+    
+    /* submenu arrow */
+    .ast-builder-menu-mobile .main-navigation .menu-item.menu-item-has-children > .ast-menu-toggle {
+        top: 42%;
+        right: 0;
+        left: 60%;
+    }
+    
+    /* submenu list items */
+    .menu-item .sub-menu  {
+        margin-left:0;
+        padding-top: 0;
+        
+          /* remove default shevron on the far left of list item */
+          .menu-item .menu-link .icon-arrow:first-of-type svg {
+                display: none;
+          }
+
+
+          /* submenu link items */
+          li .menu-link {
+              color: var(--copper)!important;
+              font-weight: 300;
+            }
+
+          .sub-menu {
+            border-left: none;
+
+            .menu-item .menu-item .menu-link {
+              padding-left: 20px;
+            }
+
+          }
+    }
+    
+    .header-social-inner-wrap {
+        border: none;
+        padding-left: 0;
+    }
+}
+
+
+
+  /*_________________________________________________________________
+
+             NASLOVNICA
+____________________________________________________________________  */
+
+.home {
+    
+    h1 {
+        text-align: end;
+        line-height: 1!important;
+        padding-right: 20px;
+        
+        .thermo {
+            padding-right: 20%;
+            font-weight: 600;
+            
+        }
+        .shape {
+            color: var(--copper);
+            padding-right: 15%;
+            font-weight: 600;
+        }
+        .by-ari {
+            color: var(--copper);
+            padding-right: 10%;
+            font-family: "Yellowtail", cursive;
+            font-weight: 400;
+        }
+    }
+    
+  .vacuumfitness {
+    background: linear-gradient(270deg, var(--light-beige) 0%, var(--light-beige) 70%, rgba(191, 120, 102, 0) 85%, rgba(191, 120, 102, 0) 100%), url(../../../wp-content/uploads/2025/06/vacuumfitness-bg.jpg);
+  }
+  .wellness {
+    background: linear-gradient(270deg, var(--light-red) 0%, var(--light-red) 70%, rgba(191, 120, 102, 0) 85%, rgba(191, 120, 102, 0) 100%), url(../../../wp-content/uploads/2025/06/wellness-bg.jpg);
+  }
+  .aquafitness {
+    background: linear-gradient(270deg, var(--red) 0%, var(--red) 70%, rgba(191, 120, 102, 0) 85%, rgba(191, 120, 102, 0) 100%), url(../../../wp-content/uploads/2025/06/aquafitness-bg.jpg);
+  }
+
+    /* stretch image to full height */
+    @media only screen and (max-width: 767px) {
+    .vacuumfitness, .wellness, .aquafitness {
+      background-size: cover;
+    }
+  }
+
+}
+
+/* instagram */
+.site .site-content #primary .ast-article-single {
+    padding-left: 0; 
+    padding-right: 0; 
+}
+#sb_instagram {
+  padding-top: 50px;
+  padding-bottom: 50px!important;
+}
+#sbi_load {
+  padding-top: 20px;
+}
+#sb_instagram .sbi_follow_btn a:hover {
+  box-shadow: inset 0 0 20px 20px rgba(255, 255, 255, .25);
+}
+
+
+  /*_________________________________________________________________
+
+             PROIZVODI
+____________________________________________________________________  */
+
+
+
+ /*      KABINA ZA TRCANJE
+________________________________________*/
+
+/* place image out of container background */
+/* #post-1365 .kabina-image-vertical > div,
+.product-image-vertical {
+  position: absolute;
+} */
+
+.accordion {
+
+  /* title & subtitle */
+  .wp-block-aab-accordion-item .aagb__accordion_head .aagb__accordion_heading .aagb__accordion_title {
+
+    padding: 50px 50px 15px;
+    line-height: 1.5rem;
+
+    /* class added through javascript to style heading prior to <br> */
+    .styled-heading {
+        font-size: 1.5rem;
+        color: var(--red);
+    }
+  }
+}
+
+
+#group-accordion-vacucabin div.aagb__accordion_head {
+    border-radius: 10px 10px 0 0!important;
+}
+.wp-block-aab-accordion-item {
+    border-radius: 0!important;
+}
+
+
+/* vacucabin, wellness&spa, and aquafitness pages - narrow padding for devices display */
+@media (max-width: 560px) {
+  .product-display.alignfull {
+      padding-left: 0;
+      padding-right: 0;
+
+      & > div {
+          padding-left: 20px!important;
+          padding-right: 20px!important;
+    }
+  }
+}  
+
+
+  /*_________________________________________________________________
+
+             BLOG
+____________________________________________________________________  */
+ 
+ /*      BLOG ARCHIVE
+________________________________________*/
+
+/* additional content added through child's theme archive-banner.php */ 
+
+/* hide page title */
+.ast-archive-entry-banner .ast-container h1 {
+    display: none;
+}
+/* archive header content */
+.archive-blog-intro {
+    max-width: 710px;
+    margin: 0 auto;
+    padding-top: 30px;
+    text-align: start;
+    
+    img {
+        width: 50%;
+        padding: 10px 0 20px;
+        margin: 0 auto;
+    }
+    .para-border {
+        max-width: 500px;
+        text-align: center;
+        border-top: 1px solid rgba(159, 49, 32,0.1);
+        border-bottom: 1px solid rgba(159, 49, 32,0.1);
+        margin: 35px auto;
+        padding: 30px;
+    }
+}
+
+.type-post {
+  .ast-article-inner {
+    padding-bottom: 2.5rem;
+  }
+  .post-content a {
+      font-weight: 300;
+  }
+}
+
+/* banner margin */
+.ast-archive-entry-banner {
+  margin-bottom: 50px;
+}
+.post-content {
+    text-align: center;
+}
+
+/* tags */
+span.ast-taxonomy-container.tags-links.default a {
+    font-size: 0.8rem;
+}
+
+
+
+/*      BLOG SINGLE POST
+________________________________________*/
+
+
+  /* remove default margin & padding */
+#primary,
+.ast-plain-container.ast-no-sidebar #primary,
+.ast-separate-container .ast-article-single {
+   padding: 0;
+    margin: 0;
+    border: 0
+}
+
+.single-post {
+
+  /* header */
+    .entry-header {
+      /* full width */
+      margin-left: calc(-50vw + 50%);
+      margin-right: calc(-50vw + 50%);
+      margin-bottom: 0;
+      max-width: 100vw;
+      width: 100vw;
+
+      text-align: center;
+      padding: 50px 0 30px;
+      background: var(--dark-beige);
+
+      h1 {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .entry-meta span.posted-by,
+      .entry-meta span.author-label,
+      .entry-meta span.author-name,
+      .published,
+      .ast-terms-link {
+          font-weight: 300;
+      }
+
+      /* hide word "by" */
+      .entry-meta:first-child {
+        color: var(--dark-beige);
+      }
+      span.author-label {
+        font-size: 1rem;
+      }
+      span.author-name {
+        font-size: 1.5rem;
+      }
+  }
+
+
+  /* related posts */
+  .entry-content {
+    
+    margin-bottom: 80px;
+
+    a {
+      text-decoration: none;
+    }
+
+    /* title and intro vertical aligment */
+    div.wp-block-query.is-layout-flow.wp-block-query-is-layout-flow > ul > li.ast-article-single > div {
+      align-items: center!important;
+    }
+
+      h2 {
+        @media (max-width: 921px) {
+          font-size: 1.5rem;
+        }
+        @media (max-width: 767px) {
+          text-align: center;
+        }
+      }
+
+  }
+}
+
+
+ 
+
+  /*_________________________________________________________________
+
+             KONTAKT
+____________________________________________________________________  */
+
+.contact-banner img {
+  transform: rotate(-6deg);
+}
+
+/*  overwrite default width */
+.contact-info {
+  .icon {
+    width: auto!important;
+  }
+
+  /* whatsapp icon */
+  .wp-block-social-links {
+    margin: 0;
+    padding-left: 0;
+  }
+  .wp-block-social-link-anchor {
+    background-color: var(--dark-grey);
+    border-radius: 50%;
+    padding: 4px;
+  }
+
+  p {
+    color: var(--dark-grey);
+      &:hover {
+        color: var(--red);
+      }
+  }
+}
+
+.ast-single-post .entry-content .contact-info a {
+  text-decoration: none;
+}
+
+.icon {
+  width: auto!important;
+}
+
+
+
+
+
+/*      CONTACT FORM
+________________________________________*/
+
+
+input[type=email], input[type=password], input[type=search], input[type=tel], input[type=text], input[type=url], textarea {
+	background-color: #F7EEDF;
+  box-shadow: 0px 2px 2px #1e1e1e26;
+}
+
+/* remove border from all elements */
+.srfm-form-container .srfm-form .srfm-block:not(.srfm-number-block) .srfm-input-common,
+input[type=email], input[type=number], input[type=password], input[type=reset], input[type=search], input[type=tel], input[type=text], input[type=url], select, textarea {
+	border: none;
+	
+	&:focus {
+	        box-shadow: 0 0 0 3px rgba(159,49,32,0.2);
+	}
+}
+
+.srfm-form-container .srfm-form .srfm-block:not(.srfm-number-block).srfm-error .srfm-block-wrap .srfm-input-common:focus {
+  box-shadow: 0 0 0 3px var(--red);
+}
+
+/* fields bg colour */
+.srfm-form-container .srfm-form .srfm-block:not(.srfm-number-block) .srfm-input-common {
+  background-color: var(--light-beige);
+}
+
+
+/* asterisk and error messages */
+.srfm-form-container .srfm-form .srfm-required,
+.srfm-form-container .srfm-form .srfm-block:not(.srfm-number-block) .srfm-error-wrap .srfm-error-message {
+  color: var(--red);
+}
+
+/* GDPR compliance text next to checkbox */
+.srfm-description {
+    margin: -20px 0 0 40px;
+}
+
+/* checkbox text */
+div.srfm-block-single.srfm-block.srfm-checkbox-block span.srfm-span-wrap.srfm-block-label {
+  font-size: 0.8rem;
+  font-weight: 300;
+}
+
+
+
+  /*_________________________________________________________________
+
+            CUSTOM 404
+____________________________________________________________________  */
+
+.custom-404 {
+  text-align: center;
+  margin: 120px auto;
+
+  h1 {
+    margin-bottom: 20px;
+  }
+}
+
+  /*_________________________________________________________________
+
+             FOOTER
+____________________________________________________________________  */
+
+.site-footer {
+    #astra-footer-menu {
+     flex-direction: column;
+     padding-left: 50px;
+    }
+    #astra-footer-menu .menu-item {
+        align-items: flex-start;
+        
+        a.menu-link {
+            padding: 0 10px;
+        }
+
+        &.current-menu-item > a {
+          border-bottom: 1px solid var(--copper);
+        }
+    }
+    
+    /* izgradimo salon zajedno  */
+   #block-9 > p {
+        line-height: 0.7;
+    }
+    
+    /* social icons inner container */
+    .footer-social-inner-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    
+        /* social icons */
+        .ast-builder-social-element {
+          margin: 0;
+        }
+
+        span > svg:hover {
+            transform: scale(1.2);
+        }
+    }
+
+    /* Ari - heart icon */
+    .uagb-block-666cf33a.uagb-icon-wrapper {
+         margin-top: -50px;
+         margin-left: 10px;
+    }
+
+     /* border between sections */
+     .site-primary-footer-wrap[data-section="section-primary-footer-builder"]{
+         border-top-color: #434343;
+     }
+     
+     .ast-footer-html-1 p {
+         line-height: 0.5;
+     }
+     
+}
+
+
+    @media (max-width: 545px) {
+        .site-footer {
+            padding-top: 50px;
+        }
+    }
+
+
+/* footer layout for screen size up to 900px */
+
+    
+    /* footer grid - section footer above (menu, slogan, social) */
+     .site-above-footer-inner-wrap.ast-builder-grid-row {
+            
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr 1fr!important;
+        grid-template-areas:
+            "footer-slogan footer-slogan"
+            "footer-menu   footer-social";
+     
+        /* footer menu */
+        .site-footer-above-section-1 {
+            grid-area: footer-menu;
+        }
+        /* footer slogan */
+        .site-footer-above-section-2 {
+            grid-area: footer-slogan;
+        }
+        /* footer social icons */
+        .site-footer-above-section-3 {
+            grid-area: footer-social;
+        }
+    }
+    
+        
+    @media (max-width: 470px) {
+        #astra-footer-menu {
+            padding-left: 0;
+        }
+        .ast-footer-social-1-wrap {
+            margin-right: 0;
+        }
+        
+    }
+  }
+
+
+  /* attribution */
+.ast-builder-footer-grid-columns.site-below-footer-inner-wrap .ast-footer-html-2 p {line-height: 0.7;}
+
+
+/* back to top button */
+#ast-scroll-top {
+  padding: 12px 8px 10px;
+}
+.ast-scroll-to-top-right {
+  right: 11px;
+}
+
+
+/*      WHATSAPP BUTTON
+________________________________________*/
+/* icon colour */
+  #htwasqiconb-chat stop:first-child {
+    stop-color: var(--red);
+  }
+  #htwasqiconb-chat stop:last-child {
+    stop-color: var(--red);
+  }
+  #ht-ctc-chat > div > div > svg > g > path {
+  fill: var(--light-beige)!important;
+}
+/* icon size */
+#ht-ctc-chat > div > div > svg {
+  width: 60px!important;
+  height: 60px!important;
+}
+
+
+
+/*      NOPTIN NEWSLETTER PLUGIN
+________________________________________*/
+
+.noptin-optin-form-wrapper {
+  margin-top:60px;
+
+  input[type=email], 
+   input[type=text] {
+    background-color: var(--copper);
+    border-radius: 10px 0 0 10px;
+}
+
+input[type="submit"]{
+  font-size: 1.4rem!important;
+  padding-right:15px;
+  padding-left:15px!important;
+  color: var(--dark-grey)!important;
+  background-color: var(--dark-grey);
+  border: 1px solid var(--copper);
+  border-radius: 0 10px 10px 0;
+}
+}
+
+.noptin-form-header {
+  padding:10px;
+}
+.noptin-form-description  {
+  font-weight:300!important;
+}
+.noptin-form-footer{
+  padding: 5px 0 0;
+}
+
+
+/* form fields */
+.noptin-form-fields  {
+  align-items:center!important; 
+  font-size:1rem;
+}
+input::placeholder {
+  color: var(--dark-grey)!important;
+}
+input[type="email"],
+input[type="text"] {
+  padding:10px; 
+  border-radius:10px 0px 0 10px;
+}
+
+
+/* name and email field focus */
+input[type="email"]:focus,
+#noptin-form-1__field-email[type="email"]:focus,
+.noptin-form-submitted.noptin-has-success ,
+#noptin-form-1__field-first_name[type="text"]:focus {
+  background-color:var(--dark-beige)!important;
+   border:none!important;
+}
+
+/* message upon submit */
+#noptin-form-1 > div.noptin-form-footer > div.noptin-form-notice.noptin-response > div > div {
+    background-color: var(--red)!important;
+    border: none!important;
+    color: #F7EEDF!important;
+    font-size: 1.2rem;
+}
+
+
+/* form fields grid */
+.noptin-form-fields {
+    display: grid!important;
+    grid-template-columns: 1fr 60px;
+    grid-template-areas:
+        "name ."
+        "name arrow"
+        "email arrow"
+        "email . "!important;
+      grid-gap: 1px 10px;
+      justify-content: center;
+    align-items: center;
+    justify-content: space-around;
+  }
+
+#noptin-form-1__field-first_name--wrapper {grid-area:name; width: 100%;}     
+#noptin-form-1__field-email--wrapper {grid-area: email; width: 100%;}
+#noptin-form-1 .noptin-optin-field-submit {
+  grid-area:arrow;
+}
+
+#noptin-form-1 .noptin-optin-field-submit {margin-top:16px}
